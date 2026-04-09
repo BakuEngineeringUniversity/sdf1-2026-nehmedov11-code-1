@@ -1,0 +1,70 @@
+import java.util.Scanner
+
+fun main() {
+    val daxiletmə = Scanner(System.`in`)
+    
+    println("--- Fitness Tətbiqinə Xoş Gəlmisiniz! ---")
+    println("Bu proqram sizin məşq və qidalanmanızı izləməyə kömək edəcək.")
+    
+    var proqramDavamEdir = true
+    
+    // Proqramın əsas dövrü (Menyu)
+    while (proqramDavamEdir) {
+        println("\nZəhmət olmasa bir bölmə seçin:")
+        println("1. Məşqlər haqqında məlumat")
+        println("2. Günlük kalori ehtiyacını hesabla")
+        println("3. Yemək qeyd et (Log meal)")
+        println("4. Tərəqqini yoxla")
+        println("5. Çıxış")
+        
+        print("Seçiminiz: ")
+        val secim = daxiletmə.nextInt()
+        
+        when (secim) {
+            1 -> {
+                println("\n--- Məşq Bölməsi ---")
+                println("Məşq adı: Səhər gimnastikası")
+                println("Müddət: 30 dəqiqə")
+                println("İntensivlik: Orta")
+                println("Yandırılan kalori: 150 kcal")
+            }
+            
+            2 -> {
+                println("\n--- Kalori Hesablayıcı ---")
+                print("Çəkinizi daxil edin (kq): ")
+                val ceki = daxiletmə.nextDouble()
+                print("Boyunuzu daxil edin (sm): ")
+                val boy = daxiletmə.nextDouble()
+                print("Yaşınızı daxil edin: ")
+                val yas = daxiletmə.nextInt()
+                
+                // Sadələşdirilmiş kalori hesablama formulu
+                val gunlukKalori = 10 * ceki + 6.25 * boy - 5 * yas + 5
+                println("Sizin günlük ehtiyacınız: $gunlukKalori kcal")
+            }
+            
+            3 -> {
+                println("\n--- Yemək Qeydiyyatı ---")
+                print("Yeməyin adını yazın: ")
+                val yemekAdi = readLine() // Yemək adını oxumaq üçün
+                print("Yeməyin kalorisini yazın: ")
+                val yemekKalorisi = daxiletmə.nextFloat()
+                println("$yemekAdi qeyd edildi. Kalori: $yemekKalorisi kcal")
+            }
+            
+            4 -> {
+                println("\n--- Tərəqqi ---")
+                println("Siz bu həftə 3 məşq tamamlamısınız. Əla nəticədir!")
+            }
+            
+            5 -> {
+                println("Proqramdan çıxılır... Sağlam qalın!")
+                proqramDavamEdir = false
+            }
+            
+            else -> {
+                println("Yanlış seçim! Yenidən cəhd edin.")
+            }
+        }
+    }
+}
